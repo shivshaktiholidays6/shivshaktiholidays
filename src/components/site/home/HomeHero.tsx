@@ -25,19 +25,20 @@ export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeH
   const [heroPaused, setHeroPaused] = useState(false);
   const heroTouchStart = useRef<number | null>(null);
   const heroSlide = slides[activeHero] ?? slides[0];
-  const previousSlide = slides[(activeHero - 1 + slides.length) % slides.length] ?? heroSlide;
-  const nextSlide = slides[(activeHero + 1) % slides.length] ?? heroSlide;
-  const bufferedSlides = [previousSlide, nextSlide, heroSlide].filter(
-    (slide, index, items) => items.findIndex((item) => item.id === slide.id) === index,
-  );
 
   useEffect(() => {
     if (heroPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(
-      () => setActiveHero((current) => (current + 1) % slides.length),
-      2000,
-    );
-    return () => window.clearInterval(timer);
+    let rotationTimer: number | undefined;
+    const advance = () => setActiveHero((current) => (current + 1) % slides.length);
+    const initialTimer = window.setTimeout(() => {
+      advance();
+      rotationTimer = window.setInterval(advance, 6000);
+    }, 12_000);
+
+    return () => {
+      window.clearTimeout(initialTimer);
+      if (rotationTimer) window.clearInterval(rotationTimer);
+    };
   }, [heroPaused, slides.length]);
 
   function previousHero() {
@@ -67,22 +68,16 @@ export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeH
         heroTouchStart.current = null;
       }}
     >
-      {bufferedSlides.map((slide) => {
-        const isActive = slide.id === heroSlide.id;
-        return (
-          <ResponsiveImage
-            key={slide.id}
-            src={slide.image}
-            alt={isActive ? slide.alt : ""}
-            aria-hidden={!isActive}
-            focalPoint={slide.focalPoint}
-            fill
-            loading="eager"
-            sizes="100vw"
-            className={`absolute inset-0 size-full object-cover motion-reduce:animate-none ${isActive ? "animate-[hero-image-in_1s_ease-out_both]" : ""}`}
-          />
-        );
-      })}
+      <ResponsiveImage
+        key={heroSlide.id}
+        src={heroSlide.image}
+        alt={heroSlide.alt}
+        focalPoint={heroSlide.focalPoint}
+        fill
+        priority={activeHero === 0}
+        sizes="100vw"
+        className="absolute inset-0 size-full animate-[hero-image-in_1s_ease-out_both] object-cover motion-reduce:animate-none"
+      />
       <div className="absolute inset-0 bg-gradient-to-r from-white/82 via-white/30 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-white/25" />
 
@@ -98,7 +93,9 @@ export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeH
           <h1 className="mt-4 text-3xl font-semibold leading-[1.12] tracking-tight text-primary drop-shadow-sm font-display sm:mt-5 sm:text-5xl sm:leading-[1.05] md:text-6xl lg:text-7xl">
             {heroSlide.title}
             <br />
-            <em className="block font-normal italic text-[#a66b12] sm:inline">{heroSlide.accent}</em>
+            <em className="block font-normal italic text-[#a66b12] sm:inline">
+              {heroSlide.accent}
+            </em>
           </h1>
 
           <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-primary/75 font-sans sm:mt-6 sm:text-lg">
@@ -186,9 +183,7 @@ export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeH
                   <strong className="block text-[0.62rem] font-semibold leading-tight text-primary sm:text-xs">
                     {title}
                   </strong>
-                  <span className="hidden text-[0.72rem] text-primary/60 sm:block">
-                    {text}
-                  </span>
+                  <span className="hidden text-[0.72rem] text-primary/60 sm:block">{text}</span>
                 </div>
               </div>
             ))}

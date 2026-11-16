@@ -29,7 +29,9 @@ export function LeadEnquiryPopup() {
     if (isAdmin) return;
     if (window.sessionStorage.getItem(popupSessionKey)) return;
 
-    const timer = window.setTimeout(() => setOpen(true), 6500);
+    // Keep the automatic lead prompt outside the initial performance and reading window.
+    // The Quick Query button still opens this form immediately at any time.
+    const timer = window.setTimeout(() => setOpen(true), 30_000);
     return () => window.clearTimeout(timer);
   }, [isAdmin]);
 
@@ -122,7 +124,9 @@ export function LeadEnquiryPopup() {
     } catch (error) {
       whatsappTab?.close();
       setSubmitError(
-        error instanceof Error ? error.message : "We could not save your enquiry. Please try again.",
+        error instanceof Error
+          ? error.message
+          : "We could not save your enquiry. Please try again.",
       );
     } finally {
       setSubmitting(false);
@@ -212,7 +216,11 @@ export function LeadEnquiryPopup() {
                 Tell us about your trip and receive a personalised quotation on WhatsApp.
               </p>
 
-              <form onSubmit={submit} className="mt-4 grid gap-2 sm:mt-5 sm:gap-2.5" noValidate={false}>
+              <form
+                onSubmit={submit}
+                className="mt-4 grid gap-2 sm:mt-5 sm:gap-2.5"
+                noValidate={false}
+              >
                 <input
                   name="company"
                   tabIndex={-1}

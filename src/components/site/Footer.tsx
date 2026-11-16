@@ -138,10 +138,10 @@ export function Footer() {
           <span className="flex flex-wrap gap-x-3 gap-y-1 sm:justify-end">
             <span>Prices shown are indicative samples and subject to confirmation.</span>
             <AnalyticsPreferencesButton className="hover:text-accent" />
+            <span>Developed by YashWorks</span>
           </span>
         </div>
       </div>
     </footer>
   );
 }
-

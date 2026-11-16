@@ -146,7 +146,11 @@ export function PromotionForm({ promotion }: { promotion?: Promotion | undefined
             <input
               name="imageUrl"
               maxLength={1000}
-              defaultValue={promotion?.image_url ?? "/generated/diwali-offer-card.png"}
+              defaultValue={
+                promotion?.image_url === "/generated/diwali-offer-card.png"
+                  ? "/generated/diwali-offer-card.webp"
+                  : (promotion?.image_url ?? "/generated/diwali-offer-card.webp")
+              }
               className={inputClass}
             />
           </label>
