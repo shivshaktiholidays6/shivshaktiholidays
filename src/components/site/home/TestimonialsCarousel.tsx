@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, MapPin, Quote, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, MapPin, Quote, Star } from "lucide-react";
 import { ResponsiveImage } from "@/components/site/ResponsiveImage";
+import { site } from "@/config/site";
 import baliImage from "@/assets/bali.jpg";
 import switzerlandImage from "@/assets/switzerland.jpg";
 import keralaImage from "@/assets/kerala.jpg";
@@ -158,6 +159,33 @@ export function TestimonialsCarousel() {
               </span>
             </div>
           </div>
+
+          <a
+            href={site.googleReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event="google_review_click"
+            data-analytics-source="homepage_testimonials"
+            className="group mt-5 flex w-full items-center justify-between gap-4 rounded-2xl border border-accent/35 bg-card px-4 py-3.5 shadow-xs transition hover:-translate-y-0.5 hover:border-accent hover:shadow-soft sm:px-5"
+            aria-label="Give Shiv Shakti Holidays your rating on Google"
+          >
+            <span className="min-w-0">
+              <span className="flex gap-0.5 text-accent" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star key={index} className="size-3.5 fill-accent" />
+                ))}
+              </span>
+              <span className="mt-1 block text-sm font-bold text-primary sm:text-base">
+                Give Us Your Rating
+              </span>
+              <span className="mt-0.5 block text-xs text-muted-foreground">
+                Share your experience on Google
+              </span>
+            </span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground transition group-hover:scale-105">
+              <ExternalLink className="size-4" aria-hidden="true" />
+            </span>
+          </a>
 
           <div className="mt-6 hidden items-center gap-3 lg:flex">
             <button

@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { site, waLink, waMessages } from "@/config/site";
@@ -6,6 +6,36 @@ import { site, waLink, waMessages } from "@/config/site";
 export default function Page() {
   return (
     <section className="pb-24 pt-36">
+      <div className="container-x mb-8 sm:mb-10">
+        <div className="flex flex-col items-start justify-between gap-5 rounded-3xl border border-accent/30 bg-gradient-to-r from-primary to-secondary px-6 py-6 text-primary-foreground shadow-soft sm:flex-row sm:items-center sm:px-8">
+          <div>
+            <div className="flex gap-1 text-accent" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <Star key={index} className="size-4 fill-accent" />
+              ))}
+            </div>
+            <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">
+              Give Us Your Rating
+            </h2>
+            <p className="mt-1 text-sm text-primary-foreground/75">
+              Travelled with us? Share your experience on Google.
+            </p>
+          </div>
+          <Button asChild variant="gold" size="xl" className="shrink-0">
+            <a
+              href={site.googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-event="google_review_click"
+              data-analytics-source="contact_top"
+            >
+              Rate Us on Google
+              <ExternalLink className="size-4" />
+            </a>
+          </Button>
+        </div>
+      </div>
+
       <div className="container-x grid gap-12 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <p className="eyebrow">Contact</p>
