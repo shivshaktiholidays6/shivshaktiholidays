@@ -22,16 +22,17 @@ export interface HomeHeroSlide {
 
 export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeHeroSlide[]] }) {
   const [activeHero, setActiveHero] = useState(0);
-  const [heroImageReady, setHeroImageReady] = useState(false);
+  const [loadedHeroId, setLoadedHeroId] = useState<string | null>(null);
   const [heroPaused, setHeroPaused] = useState(false);
   const heroTouchStart = useRef<number | null>(null);
   const heroSlide = slides[activeHero] ?? slides[0];
+  const heroImageReady = loadedHeroId === heroSlide.id;
 
   useEffect(() => {
     if (heroPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let rotationTimer: number | undefined;
     const advance = () => {
-      setHeroImageReady(false);
+      setLoadedHeroId(null);
       setActiveHero((current) => (current + 1) % slides.length);
     };
     const initialTimer = window.setTimeout(() => {
@@ -46,24 +47,24 @@ export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeH
   }, [heroPaused, slides.length]);
 
   function previousHero() {
-    setHeroImageReady(false);
+    setLoadedHeroId(null);
     setActiveHero((current) => (current - 1 + slides.length) % slides.length);
   }
 
   function nextHero() {
-    setHeroImageReady(false);
+    setLoadedHeroId(null);
     setActiveHero((current) => (current + 1) % slides.length);
   }
 
   function showHero(index: number) {
     if (index === activeHero) return;
-    setHeroImageReady(false);
+    setLoadedHeroId(null);
     setActiveHero(index);
   }
 
   return (
     <section
-      className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden sm:min-h-screen"
+      className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden bg-primary sm:min-h-screen"
       aria-roledescription="carousel"
       aria-label="Featured holiday experiences"
       onTouchStart={(event) => {
@@ -89,11 +90,15 @@ export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeH
         priority={activeHero === 0}
         quality={90}
         sizes="(max-width: 639px) 200vw, 100vw"
-        onLoad={() => setHeroImageReady(true)}
+        onLoad={() => setLoadedHeroId(heroSlide.id)}
         className="absolute inset-0 size-full animate-[hero-image-in_1s_ease-out_both] object-cover motion-reduce:animate-none"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-white/50 via-white/10 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-white/10" />
+      <div
+        className={`absolute inset-0 bg-gradient-to-r from-white/50 via-white/10 to-transparent transition-opacity duration-300 ${heroImageReady ? "opacity-100" : "opacity-0"}`}
+      />
+      <div
+        className={`absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-white/10 transition-opacity duration-300 ${heroImageReady ? "opacity-100" : "opacity-0"}`}
+      />
 
       <div
         className={`container-x relative z-10 flex flex-1 flex-col justify-center pb-16 pt-28 text-primary transition-opacity duration-500 sm:pb-32 sm:pt-40 ${
