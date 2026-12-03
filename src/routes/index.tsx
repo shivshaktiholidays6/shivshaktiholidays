@@ -44,6 +44,11 @@ import baliHero from "@/assets/bali.jpg";
 import keralaHero from "@/assets/kerala.jpg";
 import rajasthanHero from "@/assets/rajasthan.jpg";
 import goaHero from "@/assets/goa.webp";
+import japanHero from "@/assets/home-v2/japan-fuji-hero.webp";
+import andamanHero from "@/assets/home-v2/andaman-beach-hero.webp";
+import varanasiHero from "@/assets/varanasi.webp";
+import gujaratHero from "@/assets/gujarat.webp";
+import northeastHero from "@/assets/northeast-india.webp";
 
 const homeHeroSlides = [
   {
@@ -202,6 +207,135 @@ const homeHeroSlides = [
   },
 ] as const;
 
+const referenceHeroSlides = [
+  {
+    id: "japan",
+    label: "Japan",
+    badge: "Japan Holidays",
+    title: "Where Tradition Meets Wonder.",
+    accent: "Japan Awaits.",
+    description:
+      "Cherry blossoms, timeless temples and dazzling cities come together in a journey crafted around your pace.",
+    image: japanHero.src,
+    alt: "Mount Fuji and a traditional Japanese pagoda framed by cherry blossoms",
+    focalPoint: "62% center",
+    href: "/destinations/japan",
+    cta: "Explore Japan",
+  },
+  {
+    id: "dubai",
+    label: "Dubai",
+    badge: "Iconic City Escapes",
+    title: "Rise Above The Ordinary.",
+    accent: "Dubai Awaits.",
+    description:
+      "See the Burj Khalifa, golden deserts and dazzling waterfronts on a Dubai holiday designed around you.",
+    image: dubaiHero.src,
+    alt: "Burj Khalifa and the Dubai skyline glowing at sunset",
+    focalPoint: "72% center",
+    href: "/destinations/dubai",
+    cta: "Explore Dubai",
+  },
+  {
+    id: "thailand",
+    label: "Thailand",
+    badge: "Thailand Explorer",
+    title: "Tropical Days.",
+    accent: "Unforgettable Nights.",
+    description:
+      "Sail between limestone islands, unwind on clear-water beaches and discover Thailand's vibrant culture.",
+    image: thailandHero.src,
+    alt: "Traditional long-tail boat on a turquoise beach in Thailand",
+    focalPoint: "35% center",
+    href: "/destinations/thailand",
+    cta: "Explore Thailand",
+  },
+  {
+    id: "singapore-malaysia",
+    label: "Singapore–Malaysia",
+    badge: "Two Countries, One Remarkable Escape",
+    title: "City Lights To Island Calm.",
+    accent: "Singapore & Malaysia.",
+    description:
+      "Discover dazzling gardens, iconic skylines, vibrant culture and easy tropical days in one seamless holiday.",
+    image: singaporeHero.src,
+    alt: "Marina Bay Sands and Gardens by the Bay in Singapore",
+    focalPoint: "50% center",
+    href: "/destinations/singapore",
+    cta: "Explore Singapore & Malaysia",
+  },
+  {
+    id: "uttar-pradesh",
+    label: "Uttar Pradesh",
+    badge: "Spiritual Heart Of India",
+    title: "Follow The Sacred River.",
+    accent: "Discover Uttar Pradesh.",
+    description:
+      "Experience Varanasi's luminous ghats, Ayodhya's devotion and journeys filled with history, faith and living culture.",
+    image: varanasiHero.src,
+    alt: "The ghats of Varanasi glowing beside the River Ganges at sunrise",
+    focalPoint: "60% center",
+    href: "/destinations/uttar-pradesh",
+    cta: "Explore Uttar Pradesh",
+  },
+  {
+    id: "andaman",
+    label: "Andaman",
+    badge: "Andaman & Nicobar Islands",
+    title: "Leave The World Behind.",
+    accent: "Find Your Island.",
+    description:
+      "Swim in clear turquoise water, walk powder-soft beaches and slow down beneath an endless tropical sky.",
+    image: andamanHero.src,
+    alt: "Pristine turquoise bay and white-sand beach in the Andaman Islands",
+    focalPoint: "68% center",
+    href: "/destinations/andaman-and-nicobar-islands",
+    cta: "Explore Andaman",
+  },
+  {
+    id: "goa",
+    label: "Goa",
+    badge: "Sun, Sea & Heritage",
+    title: "Find Your Easy Rhythm.",
+    accent: "Goa Feels Different.",
+    description:
+      "Golden beaches, Portuguese heritage and relaxed coastal days make every Goa escape feel effortless.",
+    image: goaHero.src,
+    alt: "Golden beach and Portuguese church on the coast of Goa",
+    focalPoint: "70% center",
+    href: "/destinations/goa",
+    cta: "Explore Goa",
+  },
+  {
+    id: "gujarat",
+    label: "Gujarat",
+    badge: "Heritage, Wildlife & White Desert",
+    title: "Every Horizon Tells A Story.",
+    accent: "Experience Gujarat.",
+    description:
+      "From the white Rann and royal stepwells to sacred shores, discover a state of colour, craft and character.",
+    image: gujaratHero.src,
+    alt: "The white salt desert and colourful cultural heritage of Gujarat",
+    focalPoint: "62% center",
+    href: "/destinations/gujarat",
+    cta: "Explore Gujarat",
+  },
+  {
+    id: "northeast",
+    label: "North East India",
+    badge: "India's Untouched Wonder",
+    title: "Go Where Nature Leads.",
+    accent: "Explore The North East.",
+    description:
+      "Cloud-wrapped hills, living-root bridges and emerald valleys make every day feel like a new discovery.",
+    image: northeastHero.src,
+    alt: "Emerald hills, waterfalls and forests of North East India",
+    focalPoint: "62% center",
+    href: "/destinations/meghalaya",
+    cta: "Explore North East India",
+  },
+] as const;
+
 const internationalCuratedSlugs = [
   "maldives",
   "bali",
@@ -250,7 +384,7 @@ export default function Home({
   ].slice(0, 6);
   return (
     <>
-      <HomeHero slides={homeHeroSlides} />
+      <HomeHero slides={referenceHeroSlides} />
       <HolidayFinder categories={categories} />
 
       {/* ================= TRUST & EXCELLENCE STRIP ================= */}

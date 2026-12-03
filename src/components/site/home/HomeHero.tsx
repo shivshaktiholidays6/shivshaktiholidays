@@ -33,7 +33,7 @@ export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeH
     const initialTimer = window.setTimeout(() => {
       advance();
       rotationTimer = window.setInterval(advance, 6000);
-    }, 12_000);
+    }, 6000);
 
     return () => {
       window.clearTimeout(initialTimer);
@@ -78,8 +78,8 @@ export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeH
         sizes="100vw"
         className="absolute inset-0 size-full animate-[hero-image-in_1s_ease-out_both] object-cover motion-reduce:animate-none"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-white/82 via-white/30 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-white/25" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white/50 via-white/10 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-white/10" />
 
       <div className="container-x relative z-10 flex flex-1 flex-col justify-center pb-16 pt-28 text-primary sm:pb-32 sm:pt-40">
         <div key={heroSlide.id} className="max-w-3xl animate-fade-up">
