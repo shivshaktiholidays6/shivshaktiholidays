@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Menu,
   X,
@@ -95,43 +95,21 @@ export function Logo({ light }: { light?: boolean }) {
 export function Header({ promotion = null }: { promotion?: Promotion | null }) {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [headerHidden, setHeaderHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const lastScrollY = useRef(0);
 
   useEffect(() => {
-    lastScrollY.current = window.scrollY;
-    const on = () => {
-      const currentY = window.scrollY;
-      const movement = currentY - lastScrollY.current;
-
-      setScrolled(currentY > 30);
-
-      if (open || currentY < 80) {
-        setHeaderHidden(false);
-      } else if (currentY > 120 && movement > 8) {
-        setHeaderHidden(true);
-      } else if (movement < -8) {
-        setHeaderHidden(false);
-      }
-
-      if (Math.abs(movement) > 8) lastScrollY.current = currentY;
-    };
+    const on = () => setScrolled(window.scrollY > 30);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, [open]);
+  }, []);
   useEffect(() => {
     setOpen(false);
-    setHeaderHidden(false);
   }, [path]);
 
   return (
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 bg-transparent text-primary transition-all duration-500",
-        headerHidden && !open ? "-translate-y-full" : "translate-y-0",
-      )}
+      className="fixed inset-x-0 top-0 z-50 bg-transparent text-primary transition-all duration-500"
     >
       {/* Top micro concierge strip (desktop) */}
       <div className="hidden border-b border-white/10 bg-primary/95 py-1 text-[0.68rem] text-primary-foreground/85 shadow-sm lg:block">
@@ -173,11 +151,14 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
       {/* Main Navbar */}
       <div
         className={cn(
-          "relative mx-auto mt-2 flex w-[calc(100%-1rem)] max-w-[82rem] items-center gap-2 rounded-[1.75rem] border border-white/50 bg-transparent px-3 shadow-lift transition-all duration-300 sm:mt-3 sm:w-[calc(100%-2.5rem)] sm:gap-3 sm:rounded-[2rem] sm:px-6",
+          "relative mx-auto mt-2 flex w-[calc(100%-1rem)] max-w-[82rem] items-center gap-2 rounded-[1.75rem] border px-3 transition-all duration-300 sm:mt-3 sm:w-[calc(100%-2.5rem)] sm:gap-3 sm:rounded-[2rem] sm:px-6",
+          scrolled
+            ? "border-white/20 bg-primary/95 text-white shadow-lift backdrop-blur-xl"
+            : "border-white/50 bg-transparent text-primary shadow-lift",
           scrolled ? "h-[4.75rem] sm:h-[5.25rem]" : "h-20 sm:h-[5.5rem]",
         )}
       >
-        <Logo />
+        <Logo light={scrolled} />
 
         {/* Desktop Navigation Links - Perfectly Aligned */}
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1.5 xl:flex">
@@ -186,7 +167,7 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
               key={n.to}
               href={n.to}
               prefetch={false}
-              className={`relative inline-flex items-center justify-center px-2 py-2 text-xs font-bold uppercase tracking-[0.08em] text-primary transition-all hover:text-accent rounded-full hover:bg-white/20 group whitespace-nowrap ${path === n.to ? "bg-white/25" : ""}`}
+              className={`relative inline-flex items-center justify-center px-2 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-all hover:text-accent rounded-full group whitespace-nowrap ${scrolled ? "text-white hover:bg-white/10" : "text-primary hover:bg-white/20"} ${path === n.to ? (scrolled ? "bg-white/10" : "bg-white/25") : ""}`}
             >
               <span>{n.label}</span>
               <span
@@ -197,7 +178,7 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
 
           <details className="group/packages relative">
             <summary
-              className={`relative inline-flex list-none items-center justify-center gap-1 px-2 py-2 text-xs font-bold uppercase tracking-[0.08em] text-primary transition-all hover:text-accent rounded-full hover:bg-white/20 whitespace-nowrap [&::-webkit-details-marker]:hidden ${packageNav.some((item) => item.to === path) ? "bg-white/25" : ""}`}
+              className={`relative inline-flex list-none items-center justify-center gap-1 px-2 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-all hover:text-accent rounded-full whitespace-nowrap [&::-webkit-details-marker]:hidden ${scrolled ? "text-white hover:bg-white/10" : "text-primary hover:bg-white/20"} ${packageNav.some((item) => item.to === path) ? (scrolled ? "bg-white/10" : "bg-white/25") : ""}`}
             >
               <span>Packages</span>
               <ChevronDown className="size-3.5 transition-transform duration-200 group-open/packages:rotate-180" />
@@ -225,7 +206,7 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
               key={n.to}
               href={n.to}
               prefetch={false}
-              className={`relative inline-flex items-center justify-center px-2 py-2 text-xs font-bold uppercase tracking-[0.08em] text-primary transition-all hover:text-accent rounded-full hover:bg-white/20 group whitespace-nowrap ${path === n.to ? "bg-white/25" : ""}`}
+              className={`relative inline-flex items-center justify-center px-2 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-all hover:text-accent rounded-full group whitespace-nowrap ${scrolled ? "text-white hover:bg-white/10" : "text-primary hover:bg-white/20"} ${path === n.to ? (scrolled ? "bg-white/10" : "bg-white/25") : ""}`}
             >
               <span>{n.label}</span>
               <span
@@ -287,7 +268,12 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
           <button
             aria-label="Menu"
             onClick={() => setOpen((v) => !v)}
-            className="grid size-8 shrink-0 place-items-center rounded-full border border-primary/15 bg-primary/5 text-primary transition-all hover:border-accent hover:bg-accent/10 hover:text-accent sm:size-10 xl:hidden"
+            className={cn(
+              "grid size-8 shrink-0 place-items-center rounded-full border transition-all hover:border-accent hover:text-accent sm:size-10 xl:hidden",
+              scrolled
+                ? "border-white/25 bg-white/10 text-white hover:bg-white/15"
+                : "border-primary/15 bg-primary/5 text-primary hover:bg-accent/10",
+            )}
           >
             {open ? <X className="size-4.5 sm:size-5" /> : <Menu className="size-4.5 sm:size-5" />}
           </button>
