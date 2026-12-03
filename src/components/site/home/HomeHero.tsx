@@ -75,7 +75,8 @@ export function HomeHero({ slides }: { slides: readonly [HomeHeroSlide, ...HomeH
         focalPoint={heroSlide.focalPoint}
         fill
         priority={activeHero === 0}
-        sizes="100vw"
+        quality={90}
+        sizes="(max-width: 639px) 200vw, 100vw"
         className="absolute inset-0 size-full animate-[hero-image-in_1s_ease-out_both] object-cover motion-reduce:animate-none"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-white/50 via-white/10 to-transparent" />

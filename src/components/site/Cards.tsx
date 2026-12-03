@@ -226,7 +226,7 @@ export function PageHero({
         fill
         priority
         quality={90}
-        sizes="100vw"
+        sizes="(max-width: 639px) 200vw, 100vw"
         className="absolute inset-0 size-full object-cover"
       />
       <div className="absolute inset-0 bg-overlay" />

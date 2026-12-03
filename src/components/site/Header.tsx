@@ -39,11 +39,14 @@ const navEnd = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-export function Logo({ light }: { light?: boolean }) {
+export function Logo({ light, compact = false }: { light?: boolean; compact?: boolean }) {
   return (
     <Link
       href="/"
-      className="group flex min-w-0 shrink items-center gap-2.5 select-none sm:gap-3"
+      className={cn(
+        "group flex min-w-0 shrink items-center select-none sm:gap-3",
+        compact ? "gap-1.5" : "gap-2.5",
+      )}
     >
       {/* Animated Glowing Emblem Badge */}
       <div className="relative shrink-0">
@@ -53,8 +56,11 @@ export function Logo({ light }: { light?: boolean }) {
           alt="Shiv Shakti Holidays"
           width={96}
           height={96}
-          sizes="(min-width: 640px) 68px, (min-width: 480px) 62px, 58px"
-          className="relative size-[3.625rem] shrink-0 rounded-full bg-white object-cover p-0.5 shadow-lift ring-1 ring-accent/70 transition-all duration-500 group-hover:scale-105 xs:size-[3.875rem] sm:size-[4.25rem] sm:ring-2"
+          sizes={compact ? "(min-width: 640px) 68px, 44px" : "(min-width: 640px) 68px, 58px"}
+          className={cn(
+            "relative shrink-0 rounded-full bg-white object-cover p-0.5 shadow-lift ring-1 ring-accent/70 transition-all duration-500 group-hover:scale-105 sm:size-[4.25rem] sm:ring-2",
+            compact ? "size-11" : "size-[3.625rem]",
+          )}
         />
       </div>
 
@@ -62,13 +68,20 @@ export function Logo({ light }: { light?: boolean }) {
       <div className="flex min-w-0 flex-col items-center justify-center leading-none">
         <div className="mb-0.5 flex w-full items-center justify-center gap-1 text-accent sm:mb-1 sm:gap-1.5">
           <span className="h-px w-5 bg-gradient-to-r from-transparent to-accent/80 sm:w-8" />
-          <Flower2 className="size-3.5 shrink-0 sm:size-4.5" strokeWidth={1.35} aria-hidden="true" />
+          <Flower2
+            className="size-3.5 shrink-0 sm:size-4.5"
+            strokeWidth={1.35}
+            aria-hidden="true"
+          />
           <span className="h-px w-5 bg-gradient-to-l from-transparent to-accent/80 sm:w-8" />
         </div>
         <span
           className={cn(
-            "whitespace-nowrap font-display text-[1.2rem] font-semibold tracking-[-0.055em] drop-shadow-sm transition-colors duration-300 xs:text-[1.38rem] sm:text-[1.55rem] lg:text-[1.65rem]",
-            light ? "text-[#fff8e8] group-hover:text-white" : "text-primary group-hover:text-secondary",
+            "whitespace-nowrap font-display font-semibold tracking-[-0.055em] drop-shadow-sm transition-colors duration-300 sm:text-[1.55rem] lg:text-[1.65rem]",
+            compact ? "text-[1.05rem]" : "text-[1.2rem]",
+            light
+              ? "text-[#fff8e8] group-hover:text-white"
+              : "text-primary group-hover:text-secondary",
           )}
         >
           Shiv Shakti
@@ -108,9 +121,7 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
   }, [path]);
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 bg-transparent text-primary transition-all duration-500"
-    >
+    <header className="absolute inset-x-0 top-0 z-50 bg-transparent text-primary transition-all duration-500">
       {/* Top micro concierge strip (desktop) */}
       <div className="hidden border-b border-white/10 bg-primary/95 py-1 text-[0.68rem] text-primary-foreground/85 shadow-sm lg:block">
         <div className="container-x flex items-center justify-between">
@@ -148,17 +159,28 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
         </div>
       </div>
 
+      <div className="hidden h-7 items-center justify-center border-b border-primary-foreground/10 bg-primary text-primary-foreground shadow-sm max-sm:flex">
+        <a
+          href={`tel:${site.phone}`}
+          aria-label={`Call ${site.phone}`}
+          className="inline-flex items-center gap-1.5 text-[0.7rem] font-semibold tracking-wide transition-colors hover:text-accent"
+        >
+          <Phone className="size-3 text-accent" />
+          <span>{site.phone.replace(/^\+91\s*/, "")}</span>
+        </a>
+      </div>
+
       {/* Main Navbar */}
       <div
         className={cn(
-          "relative mx-auto mt-2 flex w-[calc(100%-1rem)] max-w-[82rem] items-center gap-2 rounded-[1.75rem] border px-3 transition-all duration-300 sm:mt-3 sm:w-[calc(100%-2.5rem)] sm:gap-3 sm:rounded-[2rem] sm:px-6",
+          "relative mx-auto mt-1 flex h-16 w-[calc(100%-1rem)] max-w-[82rem] items-center gap-2 rounded-[1.35rem] border px-2.5 transition-all duration-300 sm:mt-3 sm:h-auto sm:w-[calc(100%-2.5rem)] sm:gap-3 sm:rounded-[2rem] sm:px-6",
           scrolled
             ? "border-white/20 bg-primary/95 text-white shadow-lift backdrop-blur-xl"
-            : "border-white/50 bg-transparent text-primary shadow-lift",
-          scrolled ? "h-[4.75rem] sm:h-[5.25rem]" : "h-20 sm:h-[5.5rem]",
+            : "border-white/50 bg-primary/10 text-primary shadow-lift backdrop-blur-[2px]",
+          scrolled ? "sm:h-[5.25rem]" : "sm:h-[5.5rem]",
         )}
       >
-        <Logo light={scrolled} />
+        <Logo light={scrolled} compact />
 
         {/* Desktop Navigation Links - Perfectly Aligned */}
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1.5 xl:flex">
@@ -217,7 +239,7 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
         </nav>
 
         {/* Right Action Buttons */}
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 xs:gap-2 sm:gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
           <div className="hidden items-center gap-1 2xl:flex" aria-label="Social media">
             <a
               href={site.social.instagram}
@@ -257,7 +279,7 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
             asChild
             variant="gold"
             size="xl"
-            className="hidden sm:inline-flex h-10 px-4 sm:px-5 text-xs font-semibold uppercase tracking-wider shadow-soft hover:shadow-lift hover:scale-103 shrink-0"
+            className="hidden h-9 shrink-0 px-3 text-[0.68rem] font-semibold uppercase tracking-wider shadow-soft hover:scale-103 hover:shadow-lift sm:inline-flex sm:px-4"
           >
             <Link href="/plan-trip" className="inline-flex items-center gap-1.5">
               <span>Plan My Trip</span>
@@ -278,17 +300,6 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
             {open ? <X className="size-4.5 sm:size-5" /> : <Menu className="size-4.5 sm:size-5" />}
           </button>
         </div>
-      </div>
-
-      <div className="hidden h-8 items-center justify-center border-t border-primary-foreground/10 bg-primary text-primary-foreground max-sm:flex">
-        <a
-          href={`tel:${site.phone}`}
-          aria-label={`Call ${site.phone}`}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide transition-colors hover:text-accent"
-        >
-          <Phone className="size-3.5 text-accent" />
-          <span>{site.phone.replace(/^\+91\s*/, "")}</span>
-        </a>
       </div>
 
       <PromotionBanner promotion={promotion} />
