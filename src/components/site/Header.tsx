@@ -10,7 +10,6 @@ import {
   Phone,
   MessageCircle,
   ArrowRight,
-  Flower2,
   Facebook,
   Instagram,
   ChevronDown,
@@ -66,19 +65,10 @@ export function Logo({ light, compact = false }: { light?: boolean; compact?: bo
 
       {/* Luxury serif wordmark inspired by the approved brand reference */}
       <div className="flex min-w-0 flex-col items-center justify-center leading-none">
-        <div className="mb-0.5 flex w-full items-center justify-center gap-1 text-accent sm:mb-1 sm:gap-1.5">
-          <span className="h-px w-5 bg-gradient-to-r from-transparent to-accent/80 sm:w-8" />
-          <Flower2
-            className="size-3.5 shrink-0 sm:size-4.5"
-            strokeWidth={1.35}
-            aria-hidden="true"
-          />
-          <span className="h-px w-5 bg-gradient-to-l from-transparent to-accent/80 sm:w-8" />
-        </div>
         <span
           className={cn(
-            "whitespace-nowrap font-display font-semibold tracking-[-0.055em] drop-shadow-sm transition-colors duration-300 sm:text-[1.55rem] lg:text-[1.65rem]",
-            compact ? "text-[1.05rem]" : "text-[1.2rem]",
+            "whitespace-nowrap font-display font-semibold tracking-[-0.055em] drop-shadow-sm transition-colors duration-300 sm:text-[1.7rem] lg:text-[1.8rem]",
+            compact ? "text-[1.15rem]" : "text-[1.3rem]",
             light
               ? "text-[#fff8e8] group-hover:text-white"
               : "text-primary group-hover:text-secondary",
@@ -90,10 +80,10 @@ export function Logo({ light, compact = false }: { light?: boolean; compact?: bo
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-accent/80" />
           <span
             className={cn(
-              "block whitespace-nowrap text-[0.42rem] font-extrabold uppercase tracking-[0.38em] transition-colors duration-300 xs:text-[0.48rem] sm:text-[0.58rem] sm:tracking-[0.52em]",
+              "block whitespace-nowrap text-[0.48rem] font-extrabold uppercase tracking-[0.38em] transition-colors duration-300 xs:text-[0.54rem] sm:text-[0.64rem] sm:tracking-[0.52em]",
               light
-                ? "text-accent group-hover:text-[#ffe3a1]"
-                : "text-[#925800] group-hover:text-[#b97800]",
+                ? "text-[#e5a92f] group-hover:text-[#f1bd52]"
+                : "text-[#6b3f00] group-hover:text-[#8a5100]",
             )}
           >
             Holidays
