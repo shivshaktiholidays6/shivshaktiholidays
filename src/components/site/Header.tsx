@@ -8,6 +8,7 @@ import {
   X,
   Compass,
   Phone,
+  Mail,
   MessageCircle,
   ArrowRight,
   Facebook,
@@ -35,7 +36,8 @@ const packageNav = [
 
 const navEnd = [
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/plan-trip", label: "Plan My Trip" },
+  { to: "/contact", label: "Contact Us" },
 ] as const;
 
 export function Logo({ light, compact = false }: { light?: boolean; compact?: boolean }) {
@@ -113,10 +115,10 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
   return (
     <header className="absolute inset-x-0 top-0 z-50 bg-transparent text-primary transition-all duration-500">
       {/* Top micro concierge strip (desktop) */}
-      <div className="hidden border-b border-white/10 bg-primary/95 py-1 text-[0.68rem] text-primary-foreground/85 shadow-sm lg:block">
+      <div className="hidden border-b border-white/15 bg-[#8f0d1b]/95 py-1 text-[0.68rem] text-white/90 shadow-sm">
         <div className="container-x flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 font-medium text-accent">
+            <span className="inline-flex items-center gap-1.5 font-medium text-white">
               <Compass className="size-3" />
               <span>Personalized Holidays & Curated Escapes</span>
             </span>
@@ -128,7 +130,7 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
               href={`tel:${site.phone}`}
               className="flex items-center gap-1.5 hover:text-accent transition-colors"
             >
-              <Phone className="size-3 text-accent" />
+              <Phone className="size-3 text-white" />
               <span>{site.phone}</span>
             </a>
             <span className="text-primary-foreground/30">/</span>
@@ -142,20 +144,20 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
               rel="noreferrer"
               className="flex items-center gap-1.5 hover:text-accent transition-colors"
             >
-              <MessageCircle className="size-3 text-accent" />
+              <MessageCircle className="size-3 text-white" />
               <span>WhatsApp Concierge</span>
             </a>
           </div>
         </div>
       </div>
 
-      <div className="hidden h-7 items-center justify-center border-b border-primary-foreground/10 bg-primary text-primary-foreground shadow-sm max-sm:flex">
+      <div className="hidden h-7 items-center justify-center border-b border-white/15 bg-[#8f0d1b] text-white shadow-sm max-sm:flex">
         <a
           href={`tel:${site.phone}`}
           aria-label={`Call ${site.phone}`}
           className="inline-flex items-center gap-1.5 text-[0.7rem] font-semibold tracking-wide transition-colors hover:text-accent"
         >
-          <Phone className="size-3 text-accent" />
+          <Phone className="size-3 text-white" />
           <span>{site.phone.replace(/^\+91\s*/, "")}</span>
         </a>
       </div>
@@ -163,39 +165,40 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
       {/* Main Navbar */}
       <div
         className={cn(
-          "relative mx-auto mt-1 flex h-16 w-[calc(100%-1rem)] max-w-[82rem] items-center gap-2 rounded-[1.35rem] border px-2.5 transition-all duration-300 sm:mt-3 sm:h-auto sm:w-[calc(100%-2.5rem)] sm:gap-3 sm:rounded-[2rem] sm:px-6",
+          "relative mx-auto mt-1 flex h-16 w-[calc(100%-1rem)] max-w-[96rem] items-center gap-2 border px-2.5 transition-all duration-300 sm:mt-3 sm:h-[4.75rem] sm:w-[calc(100%-2.5rem)] sm:gap-3 sm:px-4 lg:mt-5 lg:h-[5.5rem] lg:border-0 lg:px-0",
           scrolled
-            ? "border-white/20 bg-primary/95 text-white shadow-lift backdrop-blur-xl"
-            : "border-white/50 bg-primary/10 text-primary shadow-lift backdrop-blur-[2px]",
-          scrolled ? "sm:h-[5.25rem]" : "sm:h-[5.5rem]",
+            ? "border-white/20 bg-[#8f0d1b]/95 text-white shadow-lift backdrop-blur-xl"
+            : "border-white/40 bg-gradient-to-r from-[#8f0d1b]/90 via-[#bd1426]/90 to-[#e0202e]/85 text-white shadow-lift backdrop-blur-md",
         )}
       >
-        <Logo light={scrolled} compact />
+        <div className="flex h-full shrink-0 items-center bg-white px-2 shadow-xl sm:px-3 lg:-my-5 lg:h-[7.75rem] lg:w-[17rem] lg:justify-center lg:px-5">
+          <Logo compact />
+        </div>
 
         {/* Desktop Navigation Links - Perfectly Aligned */}
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1.5 xl:flex">
+        <nav className="ml-4 hidden h-full flex-1 items-center justify-center gap-1 xl:flex 2xl:gap-2">
           {navStart.map((n) => (
             <Link
               key={n.to}
               href={n.to}
               prefetch={false}
-              className={`relative inline-flex items-center justify-center px-2 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-all hover:text-accent rounded-full group whitespace-nowrap ${scrolled ? "text-white hover:bg-white/10" : "text-primary hover:bg-white/20"} ${path === n.to ? (scrolled ? "bg-white/10" : "bg-white/25") : ""}`}
+              className={`group relative inline-flex h-full items-center justify-center whitespace-nowrap px-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/10 hover:text-white 2xl:px-3 2xl:text-base ${path === n.to ? "bg-black/10" : ""}`}
             >
               <span>{n.label}</span>
               <span
-                className={`absolute bottom-1 left-1/2 -translate-x-1/2 h-0.5 bg-accent rounded-full transition-all duration-300 group-hover:w-4 ${path === n.to ? "w-4" : "w-0"}`}
+                className={`absolute left-1/2 top-5 h-0.5 -translate-x-1/2 rounded-full bg-white transition-all duration-300 group-hover:w-10 ${path === n.to ? "w-10" : "w-0"}`}
               />
             </Link>
           ))}
 
           <details className="group/packages relative">
             <summary
-              className={`relative inline-flex list-none items-center justify-center gap-1 px-2 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-all hover:text-accent rounded-full whitespace-nowrap [&::-webkit-details-marker]:hidden ${scrolled ? "text-white hover:bg-white/10" : "text-primary hover:bg-white/20"} ${packageNav.some((item) => item.to === path) ? (scrolled ? "bg-white/10" : "bg-white/25") : ""}`}
+              className={`relative inline-flex h-[5.5rem] list-none items-center justify-center gap-1 whitespace-nowrap px-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/10 2xl:px-3 2xl:text-base [&::-webkit-details-marker]:hidden ${packageNav.some((item) => item.to === path) ? "bg-black/10" : ""}`}
             >
               <span>Packages</span>
               <ChevronDown className="size-3.5 transition-transform duration-200 group-open/packages:rotate-180" />
             </summary>
-            <div className="absolute left-1/2 top-[calc(100%+0.75rem)] w-56 -translate-x-1/2 overflow-hidden rounded-2xl border border-white/15 bg-primary p-2 text-primary-foreground shadow-lift">
+            <div className="absolute left-1/2 top-full w-56 -translate-x-1/2 overflow-hidden border border-white/15 bg-[#8f0d1b] p-2 text-white shadow-lift">
               {packageNav.map((item) => (
                 <Link
                   key={item.to}
@@ -218,26 +221,26 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
               key={n.to}
               href={n.to}
               prefetch={false}
-              className={`relative inline-flex items-center justify-center px-2 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-all hover:text-accent rounded-full group whitespace-nowrap ${scrolled ? "text-white hover:bg-white/10" : "text-primary hover:bg-white/20"} ${path === n.to ? (scrolled ? "bg-white/10" : "bg-white/25") : ""}`}
+              className={`group relative inline-flex h-full items-center justify-center whitespace-nowrap px-2.5 text-sm font-semibold text-white transition-colors hover:bg-black/10 hover:text-white 2xl:px-3 2xl:text-base ${path === n.to ? "bg-black/10" : ""}`}
             >
               <span>{n.label}</span>
               <span
-                className={`absolute bottom-1 left-1/2 -translate-x-1/2 h-0.5 bg-accent rounded-full transition-all duration-300 group-hover:w-4 ${path === n.to ? "w-4" : "w-0"}`}
+                className={`absolute left-1/2 top-5 h-0.5 -translate-x-1/2 rounded-full bg-white transition-all duration-300 group-hover:w-10 ${path === n.to ? "w-10" : "w-0"}`}
               />
             </Link>
           ))}
         </nav>
 
         {/* Right Action Buttons */}
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
-          <div className="hidden items-center gap-1 2xl:flex" aria-label="Social media">
+        <div className="ml-auto flex h-full shrink-0 items-center gap-1.5 sm:gap-3 xl:border-l xl:border-white/30 xl:px-3 2xl:px-4">
+          <div className="hidden items-center gap-2 xl:flex" aria-label="Social media">
             <a
               href={site.social.instagram}
               target="_blank"
               rel="noreferrer"
               aria-label="Follow Shiv Shakti Holidays on Instagram"
               title="Instagram"
-              className="grid size-9 place-items-center rounded-full border border-white/60 bg-gradient-to-br from-[#833ab4] via-[#e1306c] to-[#fcb045] text-white shadow-sm transition hover:scale-105 hover:shadow-md"
+              className="grid size-9 place-items-center rounded-full bg-[#720814]/90 text-white shadow-sm transition hover:scale-105 hover:bg-[#5e0710]"
             >
               <Instagram className="size-4" strokeWidth={2} />
             </a>
@@ -247,7 +250,7 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
                 aria-disabled="true"
                 aria-label="Shiv Shakti Holidays on Facebook — link coming soon"
                 title="Facebook — link coming soon"
-                className="grid size-9 cursor-not-allowed place-items-center rounded-full border border-white/60 bg-[#1877f2] text-white shadow-sm opacity-75"
+                className="grid size-9 cursor-not-allowed place-items-center rounded-full bg-[#720814]/90 text-white shadow-sm opacity-75"
               >
                 <Facebook className="size-4 fill-current" strokeWidth={1.8} />
               </span>
@@ -258,33 +261,38 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
                 rel="noreferrer"
                 aria-label="Follow Shiv Shakti Holidays on Facebook"
                 title="Facebook"
-                className="grid size-9 place-items-center rounded-full border border-white/60 bg-[#1877f2] text-white shadow-sm transition hover:scale-105 hover:bg-[#0f68dc] hover:shadow-md"
+                className="grid size-9 place-items-center rounded-full bg-[#720814]/90 text-white shadow-sm transition hover:scale-105 hover:bg-[#5e0710]"
               >
                 <Facebook className="size-4 fill-current" strokeWidth={1.8} />
               </a>
             )}
           </div>
 
-          <Button
-            asChild
-            variant="gold"
-            size="xl"
-            className="hidden h-9 shrink-0 px-3 text-[0.68rem] font-semibold uppercase tracking-wider shadow-soft hover:scale-103 hover:shadow-lift sm:inline-flex sm:px-4"
-          >
-            <Link href="/plan-trip" className="inline-flex items-center gap-1.5">
-              <span>Plan My Trip</span>
-              <ArrowRight className="size-3.5" />
-            </Link>
-          </Button>
+          <div className="hidden h-full min-w-[15.5rem] flex-col justify-center gap-1 border-l border-white/30 bg-[#d71928]/55 px-5 text-sm font-semibold text-white 2xl:flex">
+            <a
+              href={`tel:${site.phone}`}
+              className="inline-flex items-center gap-2 hover:text-white/80"
+            >
+              <Phone className="size-4 fill-white" />
+              <span>{site.phone}</span>
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              className="inline-flex items-center gap-2 hover:text-white/80"
+            >
+              <Mail className="size-4 fill-white" />
+              <span>{site.email}</span>
+            </a>
+          </div>
 
           <button
             aria-label="Menu"
             onClick={() => setOpen((v) => !v)}
             className={cn(
-              "grid size-8 shrink-0 place-items-center rounded-full border transition-all hover:border-accent hover:text-accent sm:size-10 xl:hidden",
+              "grid size-8 shrink-0 place-items-center rounded-full border border-white/40 bg-white/10 text-white transition-all hover:border-white hover:bg-white/20 sm:size-10 xl:hidden",
               scrolled
                 ? "border-white/25 bg-white/10 text-white hover:bg-white/15"
-                : "border-primary/15 bg-primary/5 text-primary hover:bg-accent/10",
+                : "border-white/40 bg-white/10 text-white hover:bg-white/20",
             )}
           >
             {open ? <X className="size-4.5 sm:size-5" /> : <Menu className="size-4.5 sm:size-5" />}
