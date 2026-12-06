@@ -178,8 +178,8 @@ export function Header({ promotion = null }: { promotion?: Promotion | null }) {
             : "border-white/40 bg-gradient-to-r from-[#8f0d1b]/90 via-[#bd1426]/90 to-[#e0202e]/85 text-white shadow-lift backdrop-blur-md",
         )}
       >
-        <div className="flex h-full shrink-0 items-center bg-white px-2 shadow-xl sm:px-3 lg:-my-5 lg:h-[7.75rem] lg:w-[17rem] lg:justify-center lg:px-5">
-          <Logo compact />
+        <div className="flex h-full shrink-0 items-center px-2 sm:px-3 lg:w-[17rem] lg:justify-center lg:px-5">
+          <Logo light compact />
         </div>
 
         {/* Desktop Navigation Links - Perfectly Aligned */}
